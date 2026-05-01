@@ -1,6 +1,8 @@
 # 游戏通用框架 (Game Framework)
 
-基于 MyGameFrame Unity 教学项目提炼的**生产级通用游戏框架**，提供 Unity 和 Godot 两个版本。
+基于**唐老师**的 [Unity基础小框架课程](https://www.yxtown.com/goods/show/32?targetId=49&preview=0) 提炼的**通用游戏框架**，提供 Unity 和 Godot 两个版本。
+
+> 原始框架设计与教学来自唐老师，本仓库在其基础上进行了重构精简，并新增了 Godot 等价实现。
 
 ---
 
@@ -169,3 +171,13 @@ TimerMgr.pause_timer(id)
 4. **异步友好**: 资源加载、场景切换均提供异步+回调模式
 5. **引用计数**: 资源管理器追踪引用，避免重复加载和内存泄漏
 6. **可改键**: 输入系统支持运行时重新绑定按键
+
+---
+
+## 致谢
+
+本框架基于**唐老师**的 Unity 基础小框架课程设计，原课程链接：
+
+🔗 [https://www.yxtown.com/goods/show/32?targetId=49&preview=0](https://www.yxtown.com/goods/show/32?targetId=49&preview=0)
+
+附带的 `Unity基础小框架.xmind` 为原课程的思维导图总结。
