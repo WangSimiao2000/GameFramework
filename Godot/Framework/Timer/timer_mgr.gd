@@ -1,4 +1,3 @@
-class_name TimerMgr
 extends Node
 
 ## 计时器管理器 - 支持多个独立计时器
@@ -24,7 +23,7 @@ func _process(delta: float) -> void:
 	var to_remove: Array[int] = []
 
 	for id in _timers:
-		var t: TimerData = _timers[id]
+		var t := _timers[id] as TimerData
 		if not t.is_running:
 			continue
 
@@ -67,17 +66,17 @@ func remove_timer(id: int) -> void:
 
 func pause_timer(id: int) -> void:
 	if _timers.has(id):
-		_timers[id].is_running = false
+		(_timers[id] as TimerData).is_running = false
 
 
 func resume_timer(id: int) -> void:
 	if _timers.has(id):
-		_timers[id].is_running = true
+		(_timers[id] as TimerData).is_running = true
 
 
 func reset_timer(id: int) -> void:
 	if _timers.has(id):
-		var t: TimerData = _timers[id]
+		var t := _timers[id] as TimerData
 		t.remaining_ms = t.max_duration_ms
 		t.interval_ms = t.max_interval_ms
 		t.is_running = true

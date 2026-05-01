@@ -1,4 +1,3 @@
-class_name ResMgr
 extends Node
 
 ## 资源管理器 - 同步/异步加载 + 引用计数
@@ -9,8 +8,9 @@ var _res_dic: Dictionary = {}  # path -> { "resource": Resource, "ref_count": in
 
 func load_res(path: String) -> Resource:
 	if _res_dic.has(path):
-		_res_dic[path]["ref_count"] += 1
-		return _res_dic[path]["resource"]
+		var entry := _res_dic[path] as Dictionary
+		entry["ref_count"] += 1
+		return entry["resource"] as Resource
 
 	var res := load(path)
 	if res:
@@ -20,8 +20,9 @@ func load_res(path: String) -> Resource:
 
 func load_res_async(path: String, callback: Callable) -> void:
 	if _res_dic.has(path):
-		_res_dic[path]["ref_count"] += 1
-		callback.call(_res_dic[path]["resource"])
+		var entry := _res_dic[path] as Dictionary
+		entry["ref_count"] += 1
+		callback.call(entry["resource"])
 		return
 
 	ResourceLoader.load_threaded_request(path)
@@ -34,7 +35,8 @@ func _start_async_poll(path: String, callback: Callable) -> void:
 		var status := ResourceLoader.load_threaded_get_status(path)
 		if status == ResourceLoader.THREAD_LOAD_LOADED:
 			var res := ResourceLoader.load_threaded_get(path)
-			_res_dic[path]["resource"] = res
+			var entry := _res_dic[path] as Dictionary
+			entry["resource"] = res
 			callback.call(res)
 			return
 		elif status == ResourceLoader.THREAD_LOAD_FAILED:
@@ -47,8 +49,9 @@ func _start_async_poll(path: String, callback: Callable) -> void:
 func unload_res(path: String) -> void:
 	if not _res_dic.has(path):
 		return
-	_res_dic[path]["ref_count"] -= 1
-	if _res_dic[path]["ref_count"] <= 0:
+	var entry := _res_dic[path] as Dictionary
+	entry["ref_count"] -= 1
+	if entry["ref_count"] <= 0:
 		_res_dic.erase(path)
 
 

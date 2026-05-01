@@ -1,4 +1,3 @@
-class_name InputMgr
 extends Node
 
 ## 输入管理器 - 可配置按键绑定 + 事件驱动
@@ -27,9 +26,9 @@ func _process(_delta: float) -> void:
 		return
 
 	for event_name in _bindings:
-		var binding: Dictionary = _bindings[event_name]
-		var action: String = binding["action"]
-		var type: String = binding["type"]
+		var binding := _bindings[event_name] as Dictionary
+		var action := binding["action"] as String
+		var type := binding["type"] as String
 		var triggered := false
 
 		match type:

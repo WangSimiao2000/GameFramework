@@ -1,4 +1,3 @@
-class_name UIMgr
 extends CanvasLayer
 
 ## UI管理器 - 层级管理 + 面板生命周期
@@ -28,7 +27,7 @@ func _setup_layers() -> void:
 	_layers[UILayer.SYSTEM] = get_node("System")
 
 
-func get_layer(layer: UILayer) -> Control:
+func get_ui_layer(layer: UILayer) -> Control:
 	return _layers.get(layer, _layers[UILayer.MIDDLE])
 
 
@@ -36,7 +35,7 @@ func show_panel(scene_path: String, layer: UILayer = UILayer.MIDDLE) -> Control:
 	var panel_name := scene_path.get_file().get_basename()
 
 	if _panel_dic.has(panel_name):
-		var panel: Control = _panel_dic[panel_name]
+		var panel := _panel_dic[panel_name] as Control
 		panel.visible = true
 		if panel.has_method("show_me"):
 			panel.show_me()
@@ -48,7 +47,7 @@ func show_panel(scene_path: String, layer: UILayer = UILayer.MIDDLE) -> Control:
 		return null
 
 	var panel := packed.instantiate() as Control
-	get_layer(layer).add_child(panel)
+	get_ui_layer(layer).add_child(panel)
 	_panel_dic[panel_name] = panel
 
 	if panel.has_method("show_me"):
@@ -61,7 +60,7 @@ func hide_panel(panel_name: String, destroy: bool = false) -> void:
 	if not _panel_dic.has(panel_name):
 		return
 
-	var panel: Control = _panel_dic[panel_name]
+	var panel := _panel_dic[panel_name] as Control
 	if panel.has_method("hide_me"):
 		panel.hide_me()
 
@@ -73,10 +72,10 @@ func hide_panel(panel_name: String, destroy: bool = false) -> void:
 
 
 func get_panel(panel_name: String) -> Control:
-	return _panel_dic.get(panel_name, null)
+	return _panel_dic.get(panel_name, null) as Control
 
 
 func clear_all() -> void:
 	for panel_name in _panel_dic:
-		_panel_dic[panel_name].queue_free()
+		(_panel_dic[panel_name] as Control).queue_free()
 	_panel_dic.clear()

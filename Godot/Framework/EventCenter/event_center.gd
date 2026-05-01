@@ -1,4 +1,3 @@
-class_name EventCenter
 extends Node
 
 ## 全局事件中心 - 观察者模式
@@ -21,7 +20,8 @@ func remove_listener(event_name: String, callback: Callable) -> void:
 func trigger(event_name: String, args: Array = []) -> void:
 	if not _event_dic.has(event_name):
 		return
-	for callback in _event_dic[event_name]:
+	var listeners := _event_dic[event_name] as Array
+	for callback: Callable in listeners:
 		if callback.is_valid():
 			callback.callv(args)
 

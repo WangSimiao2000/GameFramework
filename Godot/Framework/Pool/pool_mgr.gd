@@ -1,4 +1,3 @@
-class_name PoolMgr
 extends Node
 
 ## 对象池管理器
@@ -20,7 +19,7 @@ func get_obj(scene_path: String) -> Node:
 	var pool_name := scene_path.get_file().get_basename()
 
 	if _pool_dic.has(pool_name) and _pool_dic[pool_name].size() > 0:
-		var obj: Node = _pool_dic[pool_name].pop_back()
+		var obj := _pool_dic[pool_name].pop_back() as Node
 		_used_dic[pool_name].append(obj)
 		if obj.get_parent() == _pool_root:
 			_pool_root.remove_child(obj)
@@ -35,7 +34,7 @@ func get_obj(scene_path: String) -> Node:
 
 	# 使用数超限时复用最早的
 	if _used_dic.has(pool_name) and _used_dic[pool_name].size() >= max_per_pool:
-		var obj: Node = _used_dic[pool_name].pop_front()
+		var obj := _used_dic[pool_name].pop_front() as Node
 		_used_dic[pool_name].append(obj)
 		return obj
 
@@ -75,7 +74,8 @@ func push_obj(obj: Node) -> void:
 
 func clear_pool() -> void:
 	for pool_name in _pool_dic:
-		for obj in _pool_dic[pool_name]:
+		var pool := _pool_dic[pool_name] as Array
+		for obj: Node in pool:
 			obj.queue_free()
 	_pool_dic.clear()
 	_used_dic.clear()

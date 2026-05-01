@@ -1,4 +1,3 @@
-class_name SceneMgr
 extends Node
 
 ## 场景管理器 - 同步/异步场景切换

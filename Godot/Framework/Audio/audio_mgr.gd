@@ -1,4 +1,3 @@
-class_name AudioMgr
 extends Node
 
 ## 音频管理器 - BGM + SFX
